@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaia Soni - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --bg: #ffffff;
+            --bg-secondary: #f9fafb;
+            --border: #e5e7eb;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Navigation */
+        nav {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 0;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text-primary);
+        }
+        
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+        
+        .cta-button:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Section */
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-header {
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+        }
+        
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        
+        .about-content p {
+            margin-bottom: 1.25rem;
+            color: var(--text-secondary);
+            font-size: 1.0625rem;
+            line-height: 1.7;
+        }
+        
+        .about-image {
+            width: 100%;
+            height: 500px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--bg-secondary);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            font-weight: 500;
+        }
+        
+        /* Video Grid */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .video-card {
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--bg-secondary);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-4px);
+        }
+        
+        .video-thumbnail-wrapper {
+            position: relative;
+            aspect-ratio: 16/9;
+            background: var(--bg-secondary);
+            overflow: hidden;
+        }
+        
+        .video-thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        
+        .video-card:hover .play-icon {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .play-icon::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 14px solid var(--primary);
+            border-top: 9px solid transparent;
+            border-bottom: 9px solid transparent;
+            margin-left: 3px;
+        }
+        
+        .video-info {
+            padding: 1.25rem;
+        }
+        
+        .video-title {
+            font-size: 1.0625rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .video-description {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .skill-card {
+            padding: 2rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+        }
+        
+        .skill-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .skill-name {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        
+        .skill-description {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 4rem;
+            text-align: center;
+        }
+        
+        .contact-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-section p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .contact-link {
+            padding: 0.875rem 1.75rem;
+            background: var(--bg);
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            border: 1px solid var(--border);
+            transition: border-color 0.2s, background 0.2s;
+        }
+        
+        .contact-link:hover {
+            border-color: var(--primary);
+            background: var(--bg);
+        }
+        
+        .contact-link.primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .contact-link.primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+        
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 0;
+            margin-top: 5rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+        }
+        
+        /* Video Modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .video-modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            max-width: 1100px;
+            width: 100%;
+            position: relative;
+        }
+        
+        .modal-video {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 8px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        
+        .close-modal:hover {
+            background: var(--bg-secondary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.125rem;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .about-image {
+                height: 400px;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                gap: 1rem;
+                font-size: 0.875rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .contact-section {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Kaia Soni</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#videos">Videos</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>High School Sophomore.<br>Figure Skater. Aspiring Finance Professional.</h1>
+            <p class="subtitle">Passionate about figure skating and academics, I'm on a journey to combine my love for both in college. Watch my story unfold through my skating videos and learn about what drives me.</p>
+            <a href="#about" class="cta-button">Learn More About Me</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">My journey in figure skating and academics</p>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-content">
+                    <p>I'm a sophomore at Brentwood School who has been figure skating for over 10 years. Figure skating has taught me resilience, creativity, and the importance of persistence—lessons that translate directly to my academic work.</p>
+                    
+                    <p>When I'm not at the ice rink, I'm focused on my studies, maintaining a strong GPA while pursuing my passion. I believe that dedication in one area naturally builds skills that benefit all aspects of life.</p>
+                    
+                    <p>As I continue my high school journey, I'm excited about the opportunities ahead and working toward my goal of studying [Your Major] in college while continuing to develop my figure skating skills.</p>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1547447134-cd3f5c716030?w=800&h=800&fit=crop" alt="Figure Skating">
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Years Figure Skating</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3.9</div>
+                    <div class="stat-label">GPA</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Competitions</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="videos">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Figure Skating Videos</h2>
+                <p class="section-subtitle">A showcase of my progression and passion for figure skating</p>
+            </div>
+            
+            <div class="video-grid">
+                <div class="video-card" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                    <div class="video-thumbnail-wrapper">
+                        <img class="video-thumbnail" src="https://images.unsplash.com/photo-1564982752979-3f7bc974d29a?w=600&h=400&fit=crop" alt="Video">
+                        <div class="play-icon"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Axel Jump Progression</h3>
+                        <p class="video-description">Six months of practice condensed into one video showing my journey to landing a clean axel.</p>
+                    </div>
+                </div>
+                
+                <div class="video-card" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                    <div class="video-thumbnail-wrapper">
+                        <img class="video-thumbnail" src="https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?w=600&h=400&fit=crop" alt="Video">
+                        <div class="play-icon"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Short Program Performance</h3>
+                        <p class="video-description">My short program from this season, showcasing technical elements and artistic expression.</p>
+                    </div>
+                </div>
+                
+                <div class="video-card" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                    <div class="video-thumbnail-wrapper">
+                        <img class="video-thumbnail" src="https://images.unsplash.com/photo-1547447134-cd3f5c716030?w=600&h=400&fit=crop" alt="Video">
+                        <div class="play-icon"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">2024 Competition Highlights</h3>
+                        <p class="video-description">My best performances from the regional competition, demonstrating consistency under pressure.</p>
+                    </div>
+                </div>
+                
+                <div class="video-card" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                    <div class="video-thumbnail-wrapper">
+                        <img class="video-thumbnail" src="https://images.unsplash.com/photo-1578479831803-a3a6e8e463?w=600&h=400&fit=crop" alt="Video">
+                        <div class="play-icon"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Practice Session Highlights</h3>
+                        <p class="video-description">Smooth sequences and transitions during training, showing technique and style.</p>
+                    </div>
+                </div>
+                
+                <div class="video-card" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                    <div class="video-thumbnail-wrapper">
+                        <img class="video-thumbnail" src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=600&h=400&fit=crop" alt="Video">
+                        <div class="play-icon"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">2024 Performance Montage</h3>
+                        <p class="video-description">A compilation of my best elements throughout the year, showing my range and progression.</p>
+                    </div>
+                </div>
+                
+                <div class="video-card" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                    <div class="video-thumbnail-wrapper">
+                        <img class="video-thumbnail" src="https://images.unsplash.com/photo-1547447134-cd3f5c716030?w=600&h=400&fit=crop" alt="Video">
+                        <div class="play-icon"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Behind the Scenes</h3>
+                        <p class="video-description">A day in my life balancing school, figure skating, and personal projects.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Skills & Achievements</h2>
+                <p class="section-subtitle">What I bring to the table</p>
+            </div>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">⛸️</div>
+                    <h3 class="skill-name">Technical Figure Skating</h3>
+                    <p class="skill-description">Proficient in jumps, spins, and footwork with advanced technical elements developed over 10+ years of training.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">🎥</div>
+                    <h3 class="skill-name">Video Production</h3>
+                    <p class="skill-description">Self-taught video editing and cinematography skills, creating content that tells compelling visual stories.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">📚</div>
+                    <h3 class="skill-name">Academic Excellence</h3>
+                    <p class="skill-description">Strong academic performance with particular interests in [Your Subjects], maintaining high honors throughout high school.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">🤝</div>
+                    <h3 class="skill-name">Leadership</h3>
+                    <p class="skill-description">Active in the figure skating community, organizing practice sessions and mentoring younger skaters in skill development.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">💪</div>
+                    <h3 class="skill-name">Resilience</h3>
+                    <p class="skill-description">Years of figure skating have built mental toughness, perseverance through challenges, and the ability to learn from failure.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h3 class="skill-name">Creative Problem Solving</h3>
+                    <p class="skill-description">Approaching obstacles with innovative solutions, both on the ice and in academic projects.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="contact-section">
+                <h2>Let's Connect</h2>
+                <p>I'd love to hear from you. Whether you're an admissions officer, fellow figure skater, or just interested in my journey, feel free to reach out.</p>
+                <div class="contact-links">
+                    <a href="mailto:your.email@example.com" class="contact-link primary">Email Me</a>
+                    <a href="https://instagram.com/yourhandle" target="_blank" class="contact-link">Instagram</a>
+                    <a href="https://youtube.com/yourchannel" target="_blank" class="contact-link">YouTube</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2026 Kaia Soni. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div class="video-modal" id="videoModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeVideoModal()">✕</button>
+            <iframe class="modal-video" id="modalVideo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Video modal
+        const videoCards = document.querySelectorAll('.video-card');
+        const videoModal = document.getElementById('videoModal');
+        const modalVideo = document.getElementById('modalVideo');
+
+        videoCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const videoUrl = this.getAttribute('data-video');
+                modalVideo.src = videoUrl + '?autoplay=1';
+                videoModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeVideoModal() {
+            videoModal.classList.remove('active');
+            modalVideo.src = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        videoModal.addEventListener('click', function(e) {
+            if (e.target === videoModal) {
+                closeVideoModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeVideoModal();
+            }
+        });
+    </script>
+</body>
+</html>
